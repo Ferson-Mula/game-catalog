@@ -1,13 +1,13 @@
-package com.fersonmula.game_catolog;
+package com.fersonmula.game_catalog;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class GameCatologApplication {
+public class GameCatalogApplication {
 
 	public static void main(String[] args) {
-		SpringApplication.run(GameCatologApplication.class, args);
+		SpringApplication.run(GameCatalogApplication.class, args);
 	}
 
 }

@@ -1,10 +1,10 @@
-package com.fersonmula.game_catolog;
+package com.fersonmula.game_catalog;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-class GameCatologApplicationTests {
+class GameCatalogApplicationTests {
 
 	@Test
 	void contextLoads() {

@@ -1,10 +1,12 @@
 package com.fersonmula.game_catalog.services;
 
+import com.fersonmula.game_catalog.dto.GameDTO;
 import com.fersonmula.game_catalog.dto.GameMinDTO;
 import com.fersonmula.game_catalog.entities.Game;
 import com.fersonmula.game_catalog.respositories.GameRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -14,6 +16,16 @@ public class GameService {
     @Autowired
     private GameRepository gameRepository;
 
+
+    @Transactional(readOnly = true)
+    public GameDTO findGameById(Long gameId)
+    {
+        Game result = gameRepository.findById(gameId).get();
+        return new GameDTO(result);
+
+    }
+
+    @Transactional(readOnly = true)
     public List<GameMinDTO> findAll() {
        List<Game> result = gameRepository.findAll();
        List<GameMinDTO> dto = result.stream().map(x -> new GameMinDTO(x)).toList();

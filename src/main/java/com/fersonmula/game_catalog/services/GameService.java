@@ -4,6 +4,7 @@ import com.fersonmula.game_catalog.dto.GameDTO;
 import com.fersonmula.game_catalog.dto.GameMinDTO;
 import com.fersonmula.game_catalog.entities.Game;
 import com.fersonmula.game_catalog.projections.GameMinProjection;
+import com.fersonmula.game_catalog.repositories.BelongingRepository;
 import com.fersonmula.game_catalog.repositories.GameRepository;
 import com.fersonmula.game_catalog.services.exceptions.ResourceNotFoundException;
 import org.springframework.beans.BeanUtils;
@@ -18,6 +19,9 @@ public class GameService {
 
     @Autowired
     private GameRepository gameRepository;
+
+    @Autowired
+    private BelongingRepository belongingRepository;
 
 
     @Transactional(readOnly = true)
@@ -57,6 +61,17 @@ public class GameService {
         BeanUtils.copyProperties(dto,entity,"id");
         entity = gameRepository.save(entity);
         return new GameDTO(entity);
+    }
+
+    @Transactional
+    public void delete(Long id)
+    {
+        if (!gameRepository.existsById(id)) {
+            throw new ResourceNotFoundException("Game not found: " + id);
+        }
+            belongingRepository.deleteByIdGameId(id);
+            gameRepository.deleteById(id);
+
     }
 
 }

@@ -47,4 +47,10 @@ public class GameController {
         return ResponseEntity.ok().body(result);
     }
 
+    @DeleteMapping(value = "/{id}")
+    public ResponseEntity<Void> delete(@PathVariable Long id){
+        gameService.delete(id);
+        return ResponseEntity.noContent().build();
+    }
+
 }

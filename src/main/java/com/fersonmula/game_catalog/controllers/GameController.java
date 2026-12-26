@@ -41,4 +41,10 @@ public class GameController {
         return ResponseEntity.created(location).body(result);
     }
 
+    @PutMapping(value = "/{id}")
+    public ResponseEntity<GameDTO> update(@PathVariable Long id, @RequestBody GameDTO gameDTO){
+        GameDTO result = gameService.update(id, gameDTO);
+        return ResponseEntity.ok().body(result);
+    }
+
 }

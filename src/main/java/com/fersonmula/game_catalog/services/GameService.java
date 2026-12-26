@@ -50,4 +50,13 @@ public class GameService {
         return new GameDTO(entity);
     }
 
+    @Transactional
+    public GameDTO update(Long id, GameDTO dto)
+    {
+        Game entity = gameRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Game not found: "+id));
+        BeanUtils.copyProperties(dto,entity,"id");
+        entity = gameRepository.save(entity);
+        return new GameDTO(entity);
+    }
+
 }

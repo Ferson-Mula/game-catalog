@@ -3,6 +3,7 @@ package com.fersonmula.game_catalog.services;
 import com.fersonmula.game_catalog.dto.GameDTO;
 import com.fersonmula.game_catalog.dto.GameMinDTO;
 import com.fersonmula.game_catalog.entities.Game;
+import com.fersonmula.game_catalog.projections.GameMinProjection;
 import com.fersonmula.game_catalog.respositories.GameRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -30,5 +31,11 @@ public class GameService {
        List<Game> result = gameRepository.findAll();
        List<GameMinDTO> dto = result.stream().map(x -> new GameMinDTO(x)).toList();
        return dto;
+    }
+    @Transactional(readOnly = true)
+    public List<GameMinDTO>findByList(Long listId)
+    {
+        List<GameMinProjection> result = gameRepository.searchByList(listId);
+        return result.stream().map(x -> new GameMinDTO(x)).toList();
     }
 }

@@ -4,7 +4,8 @@ import com.fersonmula.game_catalog.dto.GameDTO;
 import com.fersonmula.game_catalog.dto.GameMinDTO;
 import com.fersonmula.game_catalog.entities.Game;
 import com.fersonmula.game_catalog.projections.GameMinProjection;
-import com.fersonmula.game_catalog.respositories.GameRepository;
+import com.fersonmula.game_catalog.repositories.GameRepository;
+import com.fersonmula.game_catalog.services.exceptions.ResourceNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -21,7 +22,7 @@ public class GameService {
     @Transactional(readOnly = true)
     public GameDTO findGameById(Long gameId)
     {
-        Game result = gameRepository.findById(gameId).get();
+        Game result = gameRepository.findById(gameId).orElseThrow(() -> new ResourceNotFoundException("Game not found"+gameId));
         return new GameDTO(result);
 
     }

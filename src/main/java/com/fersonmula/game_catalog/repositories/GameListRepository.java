@@ -1,6 +1,5 @@
-package com.fersonmula.game_catalog.respositories;
+package com.fersonmula.game_catalog.repositories;
 
-import com.fersonmula.game_catalog.entities.Game;
 import com.fersonmula.game_catalog.entities.GameList;
 import org.springframework.data.jpa.repository.JpaRepository;
 

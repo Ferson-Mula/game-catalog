@@ -6,6 +6,7 @@ import com.fersonmula.game_catalog.entities.Game;
 import com.fersonmula.game_catalog.projections.GameMinProjection;
 import com.fersonmula.game_catalog.repositories.GameRepository;
 import com.fersonmula.game_catalog.services.exceptions.ResourceNotFoundException;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -39,4 +40,14 @@ public class GameService {
         List<GameMinProjection> result = gameRepository.searchByList(listId);
         return result.stream().map(x -> new GameMinDTO(x)).toList();
     }
+
+    @Transactional
+    public GameDTO insert(GameDTO dto)
+    {
+        Game entity = new Game();
+        BeanUtils.copyProperties(dto,entity,"id");
+        entity = gameRepository.save(entity);
+        return new GameDTO(entity);
+    }
+
 }

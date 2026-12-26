@@ -5,11 +5,11 @@ import com.fersonmula.game_catalog.dto.GameMinDTO;
 import com.fersonmula.game_catalog.entities.Game;
 import com.fersonmula.game_catalog.services.GameService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
+import java.net.URI;
 import java.util.List;
 
 @RestController
@@ -29,6 +29,16 @@ public class GameController {
     public GameDTO findGameByID(@PathVariable Long id){
         GameDTO result = gameService.findGameById(id);
         return result;
+    }
+
+    @PostMapping
+    public ResponseEntity<GameDTO> insert(@RequestBody GameDTO gameDTO){
+        GameDTO result = gameService.insert(gameDTO);
+        URI location = ServletUriComponentsBuilder.fromCurrentRequest()
+                .path("/{id}")
+                .buildAndExpand(result.getId())
+                .toUri();
+        return ResponseEntity.created(location).body(result);
     }
 
 }

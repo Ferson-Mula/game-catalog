@@ -16,17 +16,20 @@ import java.util.List;
 @Service
 public class GameListService {
 
-    @Autowired
-    private GameListRepository gameListRepository;
 
-    @Autowired
-    private GameRepository gameRepository;
-
-    @Autowired
-    private BelongingRepository belongingRepository;
+    private final GameListRepository gameListRepository;
 
 
+    private final GameRepository gameRepository;
 
+
+    private final BelongingRepository belongingRepository;
+
+    public GameListService(GameListRepository gameListRepository, GameRepository gameRepository, BelongingRepository belongingRepository) {
+        this.gameListRepository = gameListRepository;
+        this.gameRepository = gameRepository;
+        this.belongingRepository = belongingRepository;
+    }
 
     @Transactional(readOnly = true)
     public List<GameListDTO> findAll() {

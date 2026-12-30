@@ -17,12 +17,16 @@ import java.util.List;
 @Service
 public class GameService {
 
-    @Autowired
-    private GameRepository gameRepository;
 
-    @Autowired
-    private BelongingRepository belongingRepository;
+    private final GameRepository gameRepository;
 
+
+    private final BelongingRepository belongingRepository;
+
+    public GameService(GameRepository gameRepository, BelongingRepository belongingRepository) {
+        this.gameRepository = gameRepository;
+        this.belongingRepository = belongingRepository;
+    }
 
     @Transactional(readOnly = true)
     public GameDTO findGameById(Long gameId)

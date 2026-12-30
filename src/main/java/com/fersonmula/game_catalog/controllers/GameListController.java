@@ -15,11 +15,16 @@ import java.util.List;
 @RequestMapping(value = "/lists")
 public class GameListController {
 
-    @Autowired
-    private GameListService gameListService;
 
-    @Autowired
-    private GameService gameService;
+    private final GameListService gameListService;
+
+
+    private final GameService gameService;
+
+    public GameListController(GameListService gameListService, GameService gameService) {
+        this.gameListService = gameListService;
+        this.gameService = gameService;
+    }
 
     @GetMapping
     public List<GameListDTO> findAll() {

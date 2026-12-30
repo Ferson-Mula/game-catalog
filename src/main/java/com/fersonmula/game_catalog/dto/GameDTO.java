@@ -2,16 +2,24 @@ package com.fersonmula.game_catalog.dto;
 
 
 import com.fersonmula.game_catalog.entities.Game;
+import jakarta.validation.constraints.DecimalMax;
+import jakarta.validation.constraints.DecimalMin;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import org.springframework.beans.BeanUtils;
 
 public class GameDTO {
 
 
     private Long id;
+    @NotBlank(message="O título é obrigatório")
     private String title;
+    @NotNull
     private Integer year;
     private  String genre;
     private String platforms;
+    @DecimalMin("0.0")
+    @DecimalMax("5.0")
     private Double score;
     private  String imgUrl;
     private String shortDescription;

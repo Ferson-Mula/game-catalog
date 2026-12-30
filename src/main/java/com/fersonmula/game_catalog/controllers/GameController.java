@@ -4,6 +4,7 @@ import com.fersonmula.game_catalog.dto.GameDTO;
 import com.fersonmula.game_catalog.dto.GameMinDTO;
 import com.fersonmula.game_catalog.entities.Game;
 import com.fersonmula.game_catalog.services.GameService;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -32,7 +33,7 @@ public class GameController {
     }
 
     @PostMapping
-    public ResponseEntity<GameDTO> insert(@RequestBody GameDTO gameDTO){
+    public ResponseEntity<GameDTO> insert(@Valid @RequestBody GameDTO gameDTO){
         GameDTO result = gameService.insert(gameDTO);
         URI location = ServletUriComponentsBuilder.fromCurrentRequest()
                 .path("/{id}")
@@ -42,7 +43,7 @@ public class GameController {
     }
 
     @PutMapping(value = "/{id}")
-    public ResponseEntity<GameDTO> update(@PathVariable Long id, @RequestBody GameDTO gameDTO){
+    public ResponseEntity<GameDTO> update(@Valid @PathVariable Long id, @RequestBody GameDTO gameDTO){
         GameDTO result = gameService.update(id, gameDTO);
         return ResponseEntity.ok().body(result);
     }
